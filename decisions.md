@@ -18,12 +18,12 @@ Update each status to **Met**, **Partly met**, **Not met**, or **Not attempted**
 | --- | --- | --- |
 | API keys and tenant isolation | Two seeded tenants, missing and invalid keys, and `404` for cross-tenant transfer, file, and link requests. | Not attempted |
 | Transfer creation | Valid response with ID and count, plus rejection of invalid metadata and chunk sizes outside 1–16 MiB. | Not attempted |
-| Chunk upload | Verify `422` for wrong size or hash, `200` for identical retries, and `409` for conflicting retries. Concurrent requests leave one accepted chunk per index. | Not attempted |
-| Resume | Out-of-order chunks return compact ranges, and the client sends only missing indices. | Not attempted |
+| Chunk upload | Docker integration test passed for incorrect hash and size, concurrent identical uploads, and conflicting bytes. Eight-way parallelism and crash recovery still need verification. | Partly met |
+| Resume | Docker integration test passed for out-of-order chunks and the range `0,2`. A client that resends missing chunks is pending. | Partly met |
 | Completion | Matching hash publishes once, and simultaneous completion requests share the published result. A mismatch returns `422` and leaves the transfer open. | Not attempted |
 | Download | Whole file, closed/open/suffix ranges, invalid ranges, `ETag`, and matching or stale `If-Range` checks. | Not attempted |
 | Signed links | Keyless download, maximum TTL, expiry, tampering, immediate revocation, and constant-time comparison in source. | Not attempted |
-| Tenant quotas | Seeded 2 GiB and 5 GiB quotas, usage fields, exact success count under 20-way contention, and correct reservation conversion. | Not attempted |
+| Tenant quotas | The user ran `docker compose run --rm -v "$PWD/backend/test:/app/test:ro" app npm test`. The authentication and 20-way reservation test passed with eight accepted reservations. Seed quotas and reservation conversion need further verification. | Partly met |
 | Abandoned transfers | Short configured timeout, upload-versus-cleanup race, disk cleanup, and one-time release of reservation. | Not attempted |
 | Process crash safety | Kill during chunk acceptance, assembly, and cleanup. Restart with the same volumes and verify status, visibility, and quota accounting. | Not attempted |
 | Compose and load test | Run `make load` with the 256 MB container cap and verify a 1 GiB file after kill and resume. | Not attempted |

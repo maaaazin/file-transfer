@@ -4,7 +4,7 @@ A take-home project for the IMDX Backend, Cloud & DevOps track. The planned serv
 
 ## Project status
 
-The initial Express backend includes API-key authentication, transfer creation with quota reservation, and tenant usage. Chunk upload, downloads, cleanup, and recovery are still to be implemented. Dependency installation and end-to-end startup have not yet been verified.
+The Express backend includes API-key authentication, transfer creation with quota reservation, tenant usage, chunk upload, and progress reporting. Initial integration tests passed in Docker. Downloads, cleanup, and crash recovery remain to be implemented.
 
 For local Compose setup, copy `.env.example` to `.env` and run `make run`. The example keys are `local-demo-key-tenant-a` and `local-demo-key-tenant-b`. They are for local development only. Existing seeded keys are not changed by rerunning database setup.
 
@@ -26,7 +26,7 @@ For a host-run backend, install dependencies in `backend`, load the values in `.
 | Command | Purpose |
 | --- | --- |
 | `make run` | Start the local app and database, with the API container limited to `256m`. |
-| `make test` | Run Node's test runner. Integration tests are pending. |
+| `make test` | Run the integration test against a running PostgreSQL instance with the schema initialized and `DATABASE_URL` set. The test creates and removes its own temporary tenant and transfers. |
 | `make lint` | Check JavaScript syntax. A full linter is pending. |
 | `make load` | Upload a generated 1 GiB file in parallel, kill and restart the API mid-transfer, resume missing chunks, download the file, and verify its SHA-256. |
 

@@ -18,3 +18,11 @@ CREATE TABLE IF NOT EXISTS transfers (
   created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
   updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
 );
+CREATE TABLE IF NOT EXISTS chunks (
+  transfer_id UUID NOT NULL REFERENCES transfers(id) ON DELETE CASCADE,
+  chunk_index BIGINT NOT NULL CHECK (chunk_index >= 0),
+  size_bytes BIGINT NOT NULL CHECK (size_bytes > 0),
+  sha256 TEXT NOT NULL,
+  storage_path TEXT NOT NULL UNIQUE,
+  PRIMARY KEY (transfer_id, chunk_index)
+);

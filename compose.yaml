@@ -18,6 +18,7 @@ services:
     environment:
       DATABASE_URL: postgresql://imdx:localpassword@db:5432/imdx
       PORT: 3000
+      STORAGE_ROOT: /data
       CORS_ORIGIN: http://localhost:5173
       TENANT_A_API_KEY: ${TENANT_A_API_KEY:?Set TENANT_A_API_KEY in .env}
       TENANT_B_API_KEY: ${TENANT_B_API_KEY:?Set TENANT_B_API_KEY in .env}
